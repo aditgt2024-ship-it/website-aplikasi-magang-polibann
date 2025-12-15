@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Administrator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+            /* Gradien biru yang menarik */
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            /* Lebih membulat */
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            /* Bayangan yang menonjol */
+        }
+
+        .btn-primary {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 10px rgba(59, 130, 246, 0.6);
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <!-- Card Login -->
+    <div id="login-card" class="card w-full max-w-md p-8 sm:p-10 space-y-6 animate-fadeIn">
+
+        <div class="text-center">
+            <h1 class="text-3xl font-extrabold text-gray-800 mb-2">Akses Administrator</h1>
+            <p class="text-gray-500">Masukkan username dan password Anda untuk melanjutkan.</p>
+        </div>
+
+        <form id="loginForm" class="space-y-6">
+            <!-- Pesan Kesalahan/Sukses (Akan muncul di sini) -->
+            <div id="message-box" class="hidden p-3 rounded-lg text-sm font-medium"></div>
+
+            <div>
+                <label for="username" class="block text-sm font-semibold text-gray-700 mb-1">Username</label>
+                <input type="text" id="username" name="username" placeholder="Contoh: admin" required
+                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-blue-500 focus:border-blue-500 transition duration-150" />
+            </div>
+
+            <div>
+                <label for="password" class="block text-sm font-semibold text-gray-700 mb-1">Password</label>
+                <input type="password" id="password" name="password" placeholder="Masukkan password rahasia" required
+                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-blue-500 focus:border-blue-500 transition duration-150" />
+            </div>
+
+            <button type="submit"
+                class="btn-primary w-full bg-blue-600 text-white font-bold py-3 rounded-xl hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300">
+                Login
+            </button>
+        </form>
+
+        <p class="text-center text-sm text-gray-500 mt-6">
+            Kembali ke <a href="javascript:history.back()"
+                class="text-blue-600 hover:text-blue-800 font-semibold">Dashboard Utama</a>
+        </p>
+    </div>
+
+    <!-- Script Logika Login -->
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const usernameInput = document.getElementById('username').value;
+            const passwordInput = document.getElementById('password').value;
+            const messageBox = document.getElementById('message-box');
+
+            // Hapus pesan sebelumnya
+            messageBox.classList.add('hidden');
+            messageBox.textContent = '';
+
+            // Kredensial hardcoded untuk contoh (JANGAN GUNAKAN INI DI PRODUKSI NYATA!)
+            const validUsername = 'admin';
+            const validPassword = '12345';
+
+            if (usernameInput === validUsername && passwordInput === validPassword) {
+                // Login Berhasil
+                messageBox.classList.remove('hidden', 'bg-red-100', 'text-red-700');
+                messageBox.classList.add('bg-green-100', 'text-green-700');
+                messageBox.innerHTML = '✅ **Login Berhasil!** Anda sekarang bisa mengakses fitur Admin.';
+
+                // Opsional: Sembunyikan form dan tampilkan konten admin sederhana
+                document.getElementById('login-card').innerHTML = `
+                    <div class="text-center p-10">
+                        <h2 class="text-2xl font-bold text-green-600 mb-4">Dashboard Admin</h2>
+                        <p class="text-gray-600 mb-6">Selamat datang, ${usernameInput}.</p>
+                        <p class="text-gray-600">Di sini Anda dapat mengelola data absensi.</p>
+                        <button onclick="window.location.reload()" class="mt-8 bg-blue-600 text-white font-bold py-2 px-4 rounded-xl hover:bg-blue-700">Logout</button>
+                    </div>
+                `;
+
+            } else {
+                // Login Gagal
+                messageBox.classList.remove('hidden', 'bg-green-100', 'text-green-700');
+                messageBox.classList.add('bg-red-100', 'text-red-700');
+                messageBox.innerHTML = '❌ **Login Gagal!** Username atau Password salah.';
+
+                // Kosongkan field password untuk keamanan
+                document.getElementById('password').value = '';
+            }
+        });
+    </script>
+</body>
+
+</html>
